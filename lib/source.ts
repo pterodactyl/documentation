@@ -63,7 +63,7 @@ const MOUNTED_SECTIONS = ['plus'];
 export function getPageGitHubUrl(page: SourcePage) {
   if (MOUNTED_SECTIONS.includes(page.slugs[0])) return undefined;
 
-  return `https://github.com/pterodactyl/documentation/blob/v2/content/docs/${page.path}`;
+  return `https://github.com/pterodactyl/documentation/blob/master/content/docs/${page.path}`;
 }
 
 export async function getLLMText(page: SourcePage) {

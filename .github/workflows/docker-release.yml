@@ -1,12 +1,12 @@
 name: Build & Push Docker
 
-# Every push to v2 publishes an image, tagged `latest` and with the commit
+# Every push to master publishes an image, tagged `latest` and with the commit
 # sha so a deployment can pin exactly what it runs. Version tags still
 # publish under their own name.
 on:
   push:
     branches:
-      - v2
+      - master
     tags:
       - "v*"
 
@@ -66,7 +66,7 @@ jobs:
       # Tells the deployment repo that a new image exists. Where that is and
       # what it does with the sha live over there.
       - name: Notify deployment
-        if: github.ref == 'refs/heads/v2'
+        if: github.ref == 'refs/heads/master'
         run: |
           curl -sf -X POST \
             -H "Authorization: Bearer ${{ secrets.DEPLOY_DISPATCH_TOKEN }}" \
