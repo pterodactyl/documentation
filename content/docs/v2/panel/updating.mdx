@@ -86,14 +86,16 @@ php artisan up
 
 ## Updating With One Command
 
-<Callout type="error" title="Not until 2.0 is released">
-`p:upgrade` only installs releases, and 2.0 has none yet. Without `--release` it downloads the latest release, which is 1.x, and breaks a 2.0 Panel. Use the manual steps above.
+<Callout type="error" title="Not on a 2.0 beta">
+On a 2.0 beta, `p:upgrade` without `--release` downloads GitHub's latest release, which can be 1.x, and breaks the Panel. Use the manual steps above, or pass `--release`. From 2.0.0, `p:upgrade` only installs 2.x releases.
 </Callout>
 
-`p:upgrade` runs all of the steps above. Pass the release to install:
+`p:upgrade` runs all of the steps above:
 
 ```bash
-php artisan p:upgrade --release=<version>
+php artisan p:upgrade
 ```
 
-Without `--release`, it downloads the latest release. It asks you to confirm the web server's user and group before it starts; pass `--user` and `--group` to skip the questions.
+It downloads the newest published 2.x release. To install a specific release, pass `--release=<version>`. It asks you to confirm the web server's user and group before it starts; pass `--user` and `--group` to skip the questions.
+
+`p:upgrade` only installs 2.x releases. It checks the version inside the archive before it puts the Panel into maintenance mode, and stops if the archive is not a 2.x release. To move from 1.x, follow [Upgrading From 1.x](../upgrading/upgrading-from-v1.mdx).
