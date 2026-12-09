@@ -14,24 +14,29 @@ import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { OpenAPIPage } from '@/components/openapi-page';
+import { trimDocument } from '@/lib/openapi-trim';
+import { findNeighbour } from 'fumadocs-core/page-tree';
 
-export default async function Page(props: PageProps<'/[...slug]'>) {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+export default async function Page(props: PageProps<'/[section]/[[...slug]]'>) {
+  const { section, slug = [] } = await props.params;
+  const page = source.getPage([section, ...slug]);
   if (!page) notFound();
 
   const markdownUrl = getPageMarkdownUrl(page).url;
+  // The sidebar's tree leaves out page descriptions, which these links show.
+  const footer = { items: findNeighbour(source.pageTree, page.url) };
 
   if (page.type === 'openapi') {
+    const { payload, ...props } = page.data.getOpenAPIPageProps();
     return (
-      <DocsPage full>
+      <DocsPage full footer={footer}>
         <DocsTitle>{page.data.title}</DocsTitle>
         <div className="flex flex-row items-center gap-2 border-b pb-6">
           <MarkdownCopyButton markdownUrl={markdownUrl} />
           <ViewOptionsPopover markdownUrl={markdownUrl} />
         </div>
         <DocsBody>
-          <OpenAPIPage {...page.data.getOpenAPIPageProps()} />
+          <OpenAPIPage {...props} payload={{ ...payload, bundled: trimDocument(payload.bundled, props.operations, props.webhooks) }} />
         </DocsBody>
       </DocsPage>
     );
@@ -41,7 +46,7 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
   const githubUrl = getPageGitHubUrl(page);
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full}>
+    <DocsPage toc={page.data.toc} full={page.data.full} footer={footer}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription className="mb-0">{page.data.description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pb-6">
@@ -70,15 +75,18 @@ export default async function Page(props: PageProps<'/[...slug]'>) {
 // crawler following broken links turns into gigabytes.
 export const dynamicParams = false;
 
-export async function generateStaticParams() {
-  return source.generateParams();
+export async function generateStaticParams({ params }: { params: { section: string } }) {
+  return source
+    .generateParams()
+    .filter(({ slug }) => slug[0] === params.section)
+    .map(({ slug }) => ({ slug: slug.slice(1) }));
 }
 
 export async function generateMetadata(
-  props: PageProps<'/[...slug]'>,
+  props: PageProps<'/[section]/[[...slug]]'>,
 ): Promise<Metadata> {
-  const params = await props.params;
-  const page = source.getPage(params.slug);
+  const { section, slug = [] } = await props.params;
+  const page = source.getPage([section, ...slug]);
   if (!page) notFound();
 
   return {
