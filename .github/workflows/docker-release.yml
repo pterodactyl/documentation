@@ -22,11 +22,37 @@ jobs:
   build-and-push:
     runs-on: ubuntu-latest
 
+    env:
+      PLUS_DOCS: ${{ secrets.PLUS_DOCS_DEPLOY_KEY != '' }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      - name: Find Pterodactyl+ docs
+        id: plus
+        if: env.PLUS_DOCS == 'true'
+        run: |
+          sha=$(git rev-parse HEAD:content/docs/plus)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout Pterodactyl+ docs
+        if: env.PLUS_DOCS == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: wisp-gg/plus-docs
+          ref: ${{ steps.plus.outputs.sha }}
+          ssh-key: ${{ secrets.PLUS_DOCS_DEPLOY_KEY }}
+          path: content/docs/plus
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Cleanup
+        if: env.PLUS_DOCS == 'true'
+        run: rm -rf content/docs/plus/.git
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -51,6 +77,16 @@ jobs:
             type=sha,prefix=sha-,format=long
             type=raw,value=latest
 
+      - name: Build dependencies
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          target: deps
+          platforms: linux/amd64
+          cache-from: type=gha,scope=deps
+          cache-to: type=gha,scope=deps,mode=max
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
@@ -60,8 +96,7 @@ jobs:
           platforms: linux/amd64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=deps
 
       # Tells the deployment repo that a new image exists. Where that is and
       # what it does with the sha live over there.
