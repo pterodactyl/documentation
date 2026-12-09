@@ -58,7 +58,7 @@ export const MENUS: NavMenu[] = [
     groups: [
       {
         title: '2.0',
-        status: { dot: 'is-warning', label: 'Open beta' },
+        status: { dot: 'is-running', label: 'Stable' },
         links: [
           { label: 'Install the Panel', site: 'docs', href: '/v2/panel/getting-started' },
           { label: 'Upgrade from 1.x', site: 'docs', href: '/v2/upgrading/upgrading-from-v1' },
@@ -68,7 +68,7 @@ export const MENUS: NavMenu[] = [
       },
       {
         title: '1.x',
-        status: { dot: 'is-running', label: 'Stable' },
+        status: { dot: 'is-running', label: 'Previous' },
         links: [
           { label: 'Install the Panel', site: 'docs', href: '/v1/panel/getting-started' },
           { label: 'Install Wings', site: 'docs', href: '/v1/wings/installing' },
@@ -126,7 +126,7 @@ export const MENUS: NavMenu[] = [
     groups: [
       {
         title: 'Panel 2.0',
-        status: { dot: 'is-warning', label: 'Open beta' },
+        status: { dot: 'is-running', label: 'Stable' },
         links: [
           { label: 'All extensions', site: 'marketplace', href: '/marketplace' },
           { label: 'Free extensions', site: 'marketplace', href: '/marketplace?price=free' },
