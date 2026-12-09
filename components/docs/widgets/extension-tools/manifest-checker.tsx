@@ -12,7 +12,7 @@ const EXAMPLE = `{
     "version": "1.0.0",
     "requires": {
         "panel": "^2.0.0-dev",
-        "sdk": "^2.0.0-beta.3",
+        "sdk": "^2.0",
         "php": "^8.3"
     },
     "description": "Keep shared notes on each server.",
@@ -167,8 +167,8 @@ export function ManifestChecker() {
   const [source, setSource] = useState(EXAMPLE);
   const [preset, setPreset] = useState<string | null>(null);
   const [directory, setDirectory] = useState('server-notes');
-  const [panel, setPanel] = useState('2.0.0-dev');
-  const [sdk, setSdk] = useState('2.0.0-beta.4');
+  const [panel, setPanel] = useState('2.0.0');
+  const [sdk, setSdk] = useState('2.0.0');
   const [php, setPhp] = useState('8.3.0');
   /** Groups the reader flipped from their default: open with problems, closed without. */
   const [flipped, setFlipped] = useState<ReadonlySet<string>>(new Set());
@@ -283,7 +283,7 @@ export function ManifestChecker() {
               </div>
               <p className="mt-1.5 text-mono-sm text-fg-faint">
                 Enabling checks requires.panel, requires.sdk and requires.php against these. Canary builds report Panel 2.0.0-dev; this
-                Panel&apos;s SDK is 2.0.0-beta.4.
+                Panel&apos;s SDK is 2.0.0.
               </p>
             </div>
 

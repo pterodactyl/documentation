@@ -328,7 +328,7 @@ export function componentSnippets(name: ComponentName): { manifest: string; setu
     ],
   };
   return {
-    manifest: ['"requires": { "sdk": "^2.0.0-beta.4" },', '"ui": {', '    "entry": "dist/client.js",', `    "components": ["${name}"]`, '}'].join('\n'),
+    manifest: ['"requires": { "sdk": "^2.0" },', '"ui": {', '    "entry": "dist/client.js",', `    "components": ["${name}"]`, '}'].join('\n'),
     setup: ['setup({ components }) {', `    components.replace('${name}', { load: () => import('./${file}') });`, '}'].join('\n'),
     component: [
       name === 'server.files.details'

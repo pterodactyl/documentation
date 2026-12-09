@@ -3,8 +3,8 @@ title: Upgrading From 1.x
 description: Upgrade a native 1.x Panel installation to Pterodactyl 2.0.
 ---
 
-<Callout type="warn" title="Open beta">
-Pterodactyl 2.0 is in open beta. Try the upgrade on a copy of your Panel first; see [Testing the Upgrade](./testing-the-upgrade.mdx).
+<Callout type="warn" title="Test the upgrade first">
+Try the upgrade on a copy of your Panel first; see [Testing the Upgrade](./testing-the-upgrade.mdx).
 </Callout>
 
 ## Introduction
@@ -91,12 +91,12 @@ tar -czf /root/panel-1.x-files.tar.gz -C /var/www/pterodactyl .
 
 ### Download 2.0
 
-Download the latest beta and unpack it in a new directory:
+Download 2.0.0 and unpack it in a new directory:
 
 ```bash
 mkdir /var/www/pterodactyl-2.0
 cd /var/www/pterodactyl-2.0
-curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0-beta.4/panel.tar.gz | tar -xzv
+curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.gz | tar -xzv
 ```
 
 Then copy your `.env` file from 1.x. It needs no changes:

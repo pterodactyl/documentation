@@ -128,7 +128,7 @@ The `extension.json` file in the extension's root tells the Panel what the exten
     "version": "1.0.0",
     "requires": {
         "panel": "^2.0.0-dev",
-        "sdk": "^2.0.0-beta.4",
+        "sdk": "^2.0",
         "php": "^8.3"
     },
     "description": "Keep shared notes on each server.",
@@ -172,7 +172,7 @@ The image must be a PNG, JPEG, or WebP file of at most 512 KB and 2048 pixels on
 
 ### Compatibility
 
-Declare the versions your extension supports with `requires.panel`, `requires.sdk`, and `requires.php`. Constraints use Composer syntax, such as `^2.0.0-beta.4` or `>=8.3 <9.0`. The values above match the development Panel and its SDK.
+Declare the versions your extension supports with `requires.panel`, `requires.sdk`, and `requires.php`. Constraints use Composer syntax, such as `^2.0` or `>=8.3 <9.0`. The values above match the development Panel and its SDK.
 
 To depend on another extension, declare its ID and version constraint under `requires.extensions`:
 

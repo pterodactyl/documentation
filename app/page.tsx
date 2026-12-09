@@ -27,8 +27,8 @@ const versions = [
   {
     slug: 'v2',
     name: 'Pterodactyl 2.0',
-    status: 'Open beta',
-    live: 'is-warning',
+    status: 'Stable',
+    live: 'is-running',
     blurb: 'The new major version, with extensions, themes and a new admin area. Start here for a new Panel.',
     sections: [
       { slug: 'project', label: 'Project', entry: 'about' },
@@ -43,9 +43,9 @@ const versions = [
   {
     slug: 'v1',
     name: 'Pterodactyl 1.x',
-    status: 'Stable',
+    status: 'Previous',
     live: 'is-running',
-    blurb: 'The stable release line, for Panels that stay on 1.x while 2.0 is in beta.',
+    blurb: 'The previous release line, for Panels that have not moved to 2.0 yet.',
     sections: [
       { slug: 'project', label: 'Project', entry: 'about' },
       { slug: 'panel', label: 'Panel', entry: 'getting-started' },
@@ -241,8 +241,8 @@ export default function HomePage() {
                 figure={<UpgradeProgress />}
               >
                 <p>
-                  Twelve steps in three stages, from updating 1.x to keeping your old files. 2.0 is in open beta, so
-                  test the upgrade on a copy first.
+                  Twelve steps in three stages, from updating 1.x to keeping your old files. Test the upgrade on a
+                  copy first.
                 </p>
               </PathRow>
 
