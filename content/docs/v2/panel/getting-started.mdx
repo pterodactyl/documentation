@@ -174,12 +174,14 @@ Only run `php artisan key:generate` on a new installation. On an existing Panel,
 <Callout type="error" title="Back up your application key">
 `APP_KEY` in `.env` encrypts sensitive data, such as API keys, node tokens, and two-factor secrets. **If you lose it, that data cannot be recovered, even from a database backup.**
 
-Save a copy off the server, such as in a password manager. To print it, run:
+Save a copy off the server, such as in a password manager.
+</Callout>
+
+To print the key, run:
 
 ```bash
 grep APP_KEY /var/www/pterodactyl/.env
 ```
-</Callout>
 
 ### Configuring the Environment
 
