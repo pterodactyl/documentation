@@ -27,7 +27,7 @@ You are responsible for every command you run, whoever suggested it. Check each 
 
 ## Before You Upgrade
 
-### Update to the Latest 1.x Release
+### Update to the Latest 1.x Release [step]
 
 You need Panel 1.12.0 or newer. We recommend updating to the latest 1.x release first with the [1.x update guide](/v1/panel/updating).
 
@@ -35,7 +35,7 @@ If your database is from an older release, the upgrade stops before changing any
 
 <StepDone step="latest-1x" />
 
-### Install the Intl PHP Extension
+### Install the Intl PHP Extension [step]
 
 Pterodactyl 2.0 needs PHP 8.3 or newer and the `intl` extension. The 1.x installation guide does not install `intl`, so add it:
 
@@ -47,7 +47,7 @@ If `php -v` shows a version older than 8.3, upgrade PHP first with [Upgrading PH
 
 <StepDone step="intl" />
 
-### Update Your Billing Module
+### Update Your Billing Module [step]
 
 Pterodactyl 2.0 removes the Application API's nest endpoints, so any billing module that requests `/api/application/nests/...` stops working after the upgrade.
 
@@ -63,7 +63,7 @@ Do not use `php artisan p:upgrade` or the 1.x update steps to move to 2.0. They 
 
 The commands use the `www-data` user and `pteroq` service from the 1.x installation guide, plus the install directory and PHP version from **Your setup** above. Change anything else that differs on your system.
 
-### Enter Maintenance Mode
+### Enter Maintenance Mode [step]
 
 Put the Panel into maintenance mode and stop the queue worker:
 
@@ -75,7 +75,7 @@ systemctl stop pteroq
 
 <StepDone step="maintenance" />
 
-### Back Up Your Panel
+### Back Up Your Panel [step]
 
 Back up the database, your `.env` file, and the Panel directory:
 
@@ -89,7 +89,7 @@ tar -czf /root/panel-1.x-files.tar.gz -C /var/www/pterodactyl .
 
 <StepDone step="backup" />
 
-### Download 2.0
+### Download 2.0 [step]
 
 Download 2.0.0 and unpack it in a new directory:
 
@@ -109,7 +109,7 @@ Do not run `php artisan key:generate`. The Panel must keep using your existing k
 
 <StepDone step="download" />
 
-### Install Dependencies
+### Install Dependencies [step]
 
 Install the PHP dependencies with Composer:
 
@@ -125,7 +125,7 @@ composer check-platform-reqs --no-dev
 
 <StepDone step="dependencies" />
 
-### Migrate the Database
+### Migrate the Database [step]
 
 Put the new directory into maintenance mode too, then run the database migrations:
 
@@ -144,7 +144,7 @@ php artisan db:seed --force
 
 <StepDone step="migrate" />
 
-### Switch to 2.0
+### Switch to 2.0 [step]
 
 Give the web server user ownership of the new directory, then swap the two directories:
 
@@ -228,7 +228,7 @@ systemctl start pteroq
 
 <StepDone step="switch" />
 
-### Exit Maintenance Mode
+### Exit Maintenance Mode [step]
 
 When you are ready, bring the Panel back online:
 
@@ -252,7 +252,7 @@ You do not need to change these:
 
 ## After Upgrading
 
-### Review Egg Tags
+### Review Egg Tags [step]
 
 Pterodactyl 2.0 replaces nests with tags. The upgrade converts your nests like this:
 
@@ -266,7 +266,7 @@ The `nests` table stays in your database, but 2.0 no longer updates it.
 
 <StepDone step="egg-tags" />
 
-### Keep Your 1.x Files
+### Keep Your 1.x Files [step]
 
 Keep `/var/www/pterodactyl-1.x` and your backups until you are sure the upgrade worked. You need them to go back to 1.x.
 
@@ -331,3 +331,9 @@ This guide has only been tested with Panel 1.15.1, MariaDB 10.11, and Wings 1.13
 - Moving from a native installation to the [Docker image](../panel/docker.mdx).
 - HTTPS, multiple nodes, server transfers, and S3 backups.
 - Extensions.
+
+## Next Steps
+
+- Upgrade Wings when you are ready. Wings 1.13.2 and 1.13.3 work with 2.0; see [Upgrading Wings](../wings/upgrading.mdx).
+- Add features to your Panel with [Extensions](../extensions/index.mdx).
+- If something is wrong after the upgrade, see [Troubleshooting](../panel/troubleshooting.mdx), or [roll back](#rolling-back) to 1.x.

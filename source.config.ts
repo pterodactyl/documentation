@@ -5,7 +5,7 @@ import {
   metaSchema,
 } from 'fumadocs-mdx/config';
 import lastModified from 'fumadocs-mdx/plugins/last-modified';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import { rehypeCodeDefaultOptions, remarkSteps } from 'fumadocs-core/mdx-plugins';
 
 const codeDefaults = rehypeCodeDefaultOptions;
 
@@ -28,6 +28,9 @@ export const docs = defineDocs({
 export default defineConfig({
   plugins: [lastModified()],
   mdxOptions: {
+    // A run of headings ending in `[step]` becomes numbered steps. It runs
+    // before the heading ids are made, so the tag never reaches an anchor.
+    remarkPlugins: (plugins) => [remarkSteps, ...plugins],
     rehypeCodeOptions: {
       ...codeDefaults,
       transformers: [

@@ -15,7 +15,7 @@ Before you update, check the release notes for new requirements and make sure yo
 
 ## Update Steps
 
-### Enter Maintenance Mode
+### Enter Maintenance Mode [step]
 
 Enter maintenance mode so users do not see errors during the update:
 
@@ -24,7 +24,7 @@ cd /var/www/pterodactyl
 php artisan down
 ```
 
-### Download the Update
+### Download the Update [step]
 
 Download the release and unpack it over the current files. The [releases page](https://github.com/pterodactyl/panel/releases) lists every 2.0 version; change the version in the link to update to another one.
 
@@ -33,7 +33,7 @@ curl -L https://github.com/pterodactyl/panel/releases/download/v2.0.0/panel.tar.
 chmod -R 755 storage/* bootstrap/cache
 ```
 
-### Update Dependencies
+### Update Dependencies [step]
 
 Install PHP dependencies:
 
@@ -41,7 +41,7 @@ Install PHP dependencies:
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
 ```
 
-### Clear Cached Files
+### Clear Cached Files [step]
 
 Clear compiled views and cached configuration:
 
@@ -50,7 +50,7 @@ php artisan view:clear
 php artisan config:clear
 ```
 
-### Update the Database
+### Update the Database [step]
 
 Update the database and the default eggs:
 
@@ -60,7 +60,7 @@ php artisan migrate --seed --force
 
 The seeder replaces the default eggs with their latest versions. Do not edit the default eggs; copy them instead, or your changes are overwritten.
 
-### Set Permissions
+### Set Permissions [step]
 
 Give the web server user ownership of the files again:
 
@@ -68,7 +68,7 @@ Give the web server user ownership of the files again:
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
 
-### Restart the Queue Worker
+### Restart the Queue Worker [step]
 
 Restart the queue worker so it runs the new code:
 
@@ -76,7 +76,7 @@ Restart the queue worker so it runs the new code:
 php artisan queue:restart
 ```
 
-### Exit Maintenance Mode
+### Exit Maintenance Mode [step]
 
 Bring the Panel back online:
 
@@ -99,3 +99,8 @@ php artisan p:upgrade
 It downloads the newest published 2.x release. To install a specific release, pass `--release=<version>`. It asks you to confirm the web server's user and group before it starts; pass `--user` and `--group` to skip the questions.
 
 `p:upgrade` only installs 2.x releases. It checks the version inside the archive before it puts the Panel into maintenance mode, and stops if the archive is not a 2.x release. To move from 1.x, follow [Upgrading From 1.x](../upgrading/upgrading-from-v1.mdx).
+
+## Next Steps
+
+- If the release notes ask for a newer Wings, [upgrade Wings](../wings/upgrading.mdx) on each node.
+- If the Panel shows an error after the update, see [Troubleshooting](./troubleshooting.mdx).

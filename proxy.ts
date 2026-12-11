@@ -5,7 +5,11 @@ const { rewrite } = rewritePath('/*path', '/llms.mdx/*path/content.md');
 
 // Agents that ask for Markdown get the page's Markdown at its normal URL.
 export function proxy(request: NextRequest) {
-  const markdown = isMarkdownPreferred(request) && rewrite(request.nextUrl.pathname);
+  const { pathname } = request.nextUrl;
+  // A version's llms-full.txt is already text, at its own address.
+  if (pathname.endsWith('/llms-full.txt')) return NextResponse.next();
+
+  const markdown = isMarkdownPreferred(request) && rewrite(pathname);
   return markdown ? NextResponse.rewrite(new URL(markdown, request.nextUrl)) : NextResponse.next();
 }
 

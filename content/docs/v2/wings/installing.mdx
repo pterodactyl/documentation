@@ -34,7 +34,7 @@ systemd-detect-virt
 
 If the result is not `openvz` or `lxc`, Wings should work. `none` means the server is not virtualized.
 
-## Dependencies
+## Dependencies [step]
 
 Wings needs `curl` and Docker.
 
@@ -74,7 +74,7 @@ GRUB_CMDLINE_LINUX_DEFAULT="swapaccount=1"
 
 Then run `sudo update-grub` and `sudo reboot`. Some distributions ignore `GRUB_CMDLINE_LINUX_DEFAULT`. If the change has no effect, add the option to `GRUB_CMDLINE_LINUX` instead.
 
-## Installing Wings
+## Installing Wings [step]
 
 Create the configuration directory, then download the Wings binary for your CPU:
 
@@ -84,7 +84,7 @@ curl -L -o /usr/local/bin/wings "https://github.com/pterodactyl/wings/releases/l
 sudo chmod u+x /usr/local/bin/wings
 ```
 
-## Configuring Wings
+## Configuring Wings [step]
 
 Create a node in the Panel, then give its configuration to Wings.
 
@@ -112,7 +112,7 @@ Or copy the file from the **Configuration** tab to `/etc/pterodactyl/config.yml`
 If your Panel uses HTTPS, Wings also needs a certificate for its own domain name.
 </Callout>
 
-## Starting Wings
+## Starting Wings [step]
 
 Start Wings in debug mode to check that it works:
 
@@ -154,7 +154,7 @@ Then enable and start it:
 sudo systemctl enable --now wings
 ```
 
-## Adding Allocations
+## Adding Allocations [step]
 
 An allocation is an IP address and port you can assign to a server. Every server needs at least one. To add them, open the node in **Admin → Nodes** and select the **Allocation** tab.
 
@@ -165,3 +165,11 @@ hostname -I | awk '{print $1}'
 ```
 
 Do not use `127.0.0.1` for allocations players connect to. It is only for servers that other servers on the node connect to, such as the backend servers of a [Minecraft proxy network](../guides/games/minecraft.mdx).
+
+## Next Steps
+
+The node is ready for game servers. When you create a server, assign it one of these allocations.
+
+- If the Panel cannot reach the node, see [Cannot Connect to a Server](../panel/troubleshooting.mdx#cannot-connect-to-a-server).
+- To change how Wings runs, see [Wings Configuration](./configuration.mdx).
+- To add more nodes, repeat this guide on each one.

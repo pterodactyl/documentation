@@ -7,7 +7,7 @@ description: Try the 1.x to 2.0 upgrade on a copy of your Panel before you upgra
 
 Try the upgrade on a copy before you upgrade your live Panel. A test run shows how long the upgrade takes and whether your eggs, integrations, and extensions still work, without affecting your users.
 
-## Making a Safe Copy
+## Making a Safe Copy [step]
 
 Your copy uses real data, so it can reach real systems. Keep it isolated.
 
@@ -17,17 +17,17 @@ Your copy uses real data, so it can reach real systems. Keep it isolated.
 4. Use a separate Redis server for the copy.
 5. Keep the queue worker and the cron entry stopped until you have checked the database.
 
-## Recording Your Data
+## Recording Your Data [step]
 
 Before you upgrade the copy, record what it contains so you can compare afterwards. At a minimum, count users, servers, eggs, nodes, allocations, schedules, backups, and API keys.
 
-## Running the Upgrade
+## Running the Upgrade [step]
 
 Follow [Upgrading From 1.x](./upgrading-from-v1.mdx) on the copy. Time the database migration and note any errors.
 
 Then compare your data with the counts you recorded. They should match.
 
-## Checking the Result
+## Checking the Result [step]
 
 Once the data matches, start the queue worker, bring the copy online, and check each of these:
 
@@ -38,11 +38,15 @@ Once the data matches, start the queue worker, bring the copy online, and check 
 - Test your billing module against the copy, for example by creating, suspending, and deleting a test service.
 - Enable your extensions one at a time.
 
-## Practicing a Rollback
+## Practicing a Rollback [step]
 
 Finally, follow [Rolling Back](./upgrading-from-v1.mdx#rolling-back) on the copy and check that 1.x works again. Know how to roll back before you upgrade your live Panel.
 
 For the live upgrade, plan a maintenance window, and agree in advance on the point at which you will roll back instead of fixing forward.
+
+## Next Steps
+
+When the copy upgrades cleanly and the rollback works, upgrade your real Panel with [Upgrading From 1.x](./upgrading-from-v1.mdx).
 
 ## For Panel Developers
 

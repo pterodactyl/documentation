@@ -54,12 +54,13 @@ Give these addresses to an assistant that can open web pages. Tools that send an
 
 ### The Whole Site
 
-Two files describe the whole site:
+These files describe the whole site:
 
-- [`/llms.txt`](https://docs.pterodactyl.io/llms.txt) lists every page with a link and a one-line description.
-- [`/llms-full.txt`](https://docs.pterodactyl.io/llms-full.txt) contains every page, including the full API reference, in one file. At about 900 KB, it is more than many assistants can read at once.
+- [`/llms.txt`](https://docs.pterodactyl.io/llms.txt) lists every page with a one-line description and a link to its Markdown.
+- [`/v2/llms-full.txt`](https://docs.pterodactyl.io/v2/llms-full.txt) contains every 2.0 guide in one file, without the API reference. [`/v1/llms-full.txt`](https://docs.pterodactyl.io/v1/llms-full.txt) does the same for 1.x.
+- [`/llms-full.txt`](https://docs.pterodactyl.io/llms-full.txt) contains every page of every version, including the full API reference. At about 950 KB, it is more than many assistants can read at once.
 
-Both files cover 1.x and 2.0, so tell the assistant which version you run. For most jobs, a few specific pages work better than the whole site.
+`/llms.txt` and `/llms-full.txt` cover 1.x and 2.0, so tell the assistant which version you run. For most jobs, a few specific pages work better than the whole site.
 
 ## Prompts
 

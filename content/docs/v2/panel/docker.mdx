@@ -82,6 +82,6 @@ If a reverse proxy handles HTTPS, leave `LE_EMAIL` empty. Send the proxy's traff
 
 ## Wings
 
-The Compose file does not run Wings or give the Panel access to Docker. Install Wings separately on each node.
+The Compose file does not run Wings or give the Panel access to Docker. Install Wings separately on each node; see [Installing Wings](../wings/installing.mdx).
 
 The Panel and Wings may share a machine. Game servers run in their own images, chosen by each egg, and those images must support your node's CPU architecture. An ARM64 Panel image does not mean every game supports ARM64.

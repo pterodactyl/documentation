@@ -31,7 +31,7 @@ Pick your operating system, PHP version, and web server. The commands on this pa
 
 <SetupPanel fields={['os', 'php', 'webserver', 'path']} />
 
-## Installing Dependencies
+## Installing Dependencies [step]
 
 The Panel needs:
 
@@ -123,7 +123,7 @@ Install Composer, the PHP dependency manager:
 curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 ```
 
-## Downloading the Panel
+## Downloading the Panel [step]
 
 Create the Panel's directory and move into it:
 
@@ -140,7 +140,7 @@ tar -xzvf panel.tar.gz
 chmod -R 755 storage/* bootstrap/cache/
 ```
 
-## Creating the Database
+## Creating the Database [step]
 
 The Panel needs its own database and a user with access to it. Open the MariaDB console:
 
@@ -157,7 +157,7 @@ GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'127.0.0.1' WITH GRANT OPTION;
 exit
 ```
 
-## Installation
+## Installation [step]
 
 ### Installing PHP Dependencies
 
@@ -219,7 +219,7 @@ Give the web server user ownership of the Panel's files:
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
 
-## Queue and Scheduler
+## Queue and Scheduler [step]
 
 The Panel sends email, runs server schedules, and does other background work through a scheduler and a queue worker.
 
@@ -266,10 +266,10 @@ systemctl enable --now redis-server
 systemctl enable --now pteroq.service
 ```
 
+## Telemetry
+
+The Panel sends anonymous usage statistics to help improve Pterodactyl. `p:environment:setup` asks whether to enable it. See [Telemetry](./additional-configuration.mdx#telemetry) for what is collected and how to turn it off.
+
 ## Next Steps
 
 Next, [configure your web server](./webserver-configuration.mdx) to open the Panel in your browser. Then [install Wings](../wings/installing.mdx) on each node.
-
-### Telemetry
-
-The Panel sends anonymous usage statistics to help improve Pterodactyl. `p:environment:setup` asks whether to enable it. See [Telemetry](./additional-configuration.mdx#telemetry) for what is collected and how to turn it off.

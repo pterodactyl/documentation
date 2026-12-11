@@ -26,6 +26,7 @@ const config = {
     },
     async rewrites() {
         return [
+            { source: '/:version(v1|v2)/llms-full.txt', destination: '/llms-full.txt/:version' },
             { source: '/:version(v1|v2|plus).md', destination: '/llms.mdx/:version/content.md' },
             { source: '/:version(v1|v2|plus)/:path*.md', destination: '/llms.mdx/:version/:path*/content.md' },
         ];

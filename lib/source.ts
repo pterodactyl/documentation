@@ -41,6 +41,11 @@ export const source = loader(
 
 export type SourcePage = InferPageType<typeof source>;
 
+export const SITE_URL = 'https://docs.pterodactyl.io';
+
+/** The versions that get their own llms-full.txt, as `/<version>/llms-full.txt`. */
+export const LLM_VERSIONS = ['v2', 'v1'] as const;
+
 export function getPageImage(page: SourcePage) {
   const segments = [...page.slugs, 'image.png'];
 
@@ -85,9 +90,59 @@ ${JSON.stringify(operation, null, 2)}
 
   // Interactive widgets (<SetupPanel />, <ArchitectureTour />, ...) mean nothing as text;
   // the prose around them carries the same information.
-  const processed = (await page.data.getText('processed')).replace(/^<[A-Z][A-Za-z]*(?:\s[^\n]*)?\/>\n?/gm, '');
+  const processed = unwrapSteps(await page.data.getText('processed')).replace(
+    /^<[A-Z][A-Za-z]*(?:\s[^\n]*)?\/>\n?/gm,
+    '',
+  );
 
   return `# ${page.data.title}
 
 ${processed}`;
+}
+
+/**
+ * Turns the numbered steps that `[step]` headings become back into Markdown:
+ * the wrapper elements go, and each step's heading carries its number.
+ */
+function unwrapSteps(markdown: string) {
+  const out: string[] = [];
+  let inSteps = false;
+  let step = 0;
+  let numberNext = false;
+
+  for (const line of markdown.split('\n')) {
+    if (!inSteps && line === '<div className="fd-steps">') {
+      inSteps = true;
+      step = 0;
+    } else if (inSteps && line === '</div>') {
+      inSteps = false;
+    } else if (inSteps && line === '  <div className="fd-step">') {
+      step += 1;
+      numberNext = true;
+    } else if (inSteps && line === '  </div>') {
+      // the end of one step
+    } else if (inSteps) {
+      const text = line.startsWith('    ') ? line.slice(4) : line;
+      const heading = numberNext ? /^(#+) (.*)$/.exec(text) : null;
+      if (heading) numberNext = false;
+      out.push(heading ? `${heading[1]} ${step}. ${heading[2]}` : text);
+    } else {
+      out.push(line);
+    }
+  }
+
+  return out.join('\n');
+}
+
+/**
+ * Every page as Markdown in one text. With a version, only that version's
+ * guides: its API reference is left out, as it is most of the text.
+ */
+export async function getLLMFullText(version?: string) {
+  const pages = source
+    .getPages()
+    .filter((page) => version === undefined || (page.slugs[0] === version && page.type !== 'openapi'));
+  const texts = await Promise.all(pages.map(getLLMText));
+
+  return texts.join('\n\n');
 }
