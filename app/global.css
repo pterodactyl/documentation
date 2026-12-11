@@ -265,8 +265,33 @@ a[style*='padding-inline-start'][href*='/api/'][href*='/delete-']::before {
   --fd-layout-width: 120rem;
 }
 
-header:has(+ #nd-docs-layout) {
-  --spacing-rail: 120rem;
+/* The top bar spans the same box as the grid below it: the full width, up
+ * to the grid's 120rem. Its rails show only once there is room beside that
+ * box, and from there they run down the page on both sides of the grid. */
+header:has(+ #nd-docs-layout) > nav {
+  max-width: min(120rem, 100%);
+  border-inline-color: transparent;
+}
+
+@media (width >= 122rem) {
+  header:has(+ #nd-docs-layout) > nav {
+    border-inline-color: var(--color-hairline);
+  }
+
+  #nd-docs-layout {
+    position: relative;
+  }
+
+  #nd-docs-layout::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - 60rem);
+    width: 120rem;
+    border-inline: 1px solid var(--color-hairline);
+    pointer-events: none;
+    z-index: 30;
+  }
 }
 
 #nd-page[class~='max-w-[1168px]'] {
