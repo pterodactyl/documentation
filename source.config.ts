@@ -36,11 +36,12 @@ export default defineConfig({
       transformers: [
         ...(codeDefaults.transformers ?? []),
         // Code blocks re-render themselves with the reader's setup filled in,
-        // so they need to know their own language.
+        // so they need their own language and the code as written.
         {
           name: 'pterodactyl:language',
           pre(node) {
             node.properties['data-language'] = this.options.lang;
+            node.properties['data-code'] = this.source;
           },
         },
       ],

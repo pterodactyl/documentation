@@ -5,7 +5,7 @@ import { CodeBlock, Pre } from 'fumadocs-ui/components/codeblock';
 import { DynamicCodeBlock } from 'fumadocs-ui/components/dynamic-codeblock';
 import { applySetup, useSetup } from './setup';
 
-type Props = ComponentProps<'pre'> & { 'data-language'?: string; title?: string };
+type Props = ComponentProps<'pre'> & { 'data-language'?: string; 'data-code'?: string; title?: string };
 
 /** The text of a highlighted code block, read back out of its rendered lines. */
 function textOf(node: ReactNode): string {
@@ -21,7 +21,7 @@ function textOf(node: ReactNode): string {
  * their own values in a <SetupPanel />; then it is highlighted again in the
  * browser with those values filled in, so what they copy is ready to paste.
  */
-export function SetupCodeBlock({ ref: _ref, children, ...props }: Props) {
+export function SetupCodeBlock({ ref: _ref, children, 'data-code': source, ...props }: Props) {
   const setup = useSetup();
   const original = (
     <CodeBlock {...props}>
@@ -29,7 +29,10 @@ export function SetupCodeBlock({ ref: _ref, children, ...props }: Props) {
     </CodeBlock>
   );
 
-  const code = textOf(children).replace(/\n$/, '');
+  // The code as written. Reading it back out of the rendered lines is only a
+  // fallback: in production, repeated parts of a block can arrive as lazy
+  // references that have no text to read, and the block would never fill in.
+  const code = (source ?? textOf(children)).replace(/\n$/, '');
   const filled = applySetup(code, setup);
   if (filled === code) return original;
 
